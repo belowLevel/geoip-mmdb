@@ -42,7 +42,7 @@ func genasn() {
 		log.Fatal(err)
 	}
 	err = dump.DumpASN(func(prefix netip.Prefix, asn *dump.ASN) {
-		insertASN(prefix, asn.AutonomousSystemOrganization, writer)
+		insertASN(prefix, asn.AutonomousSystemOrganization, asn.AutonomousSystemNumber, writer)
 	})
 	if err != nil {
 		log.Fatal(err)
@@ -69,7 +69,12 @@ func genasn() {
 				log.Printf("%s", err)
 				continue
 			}
-			insertASN(prefix, v, writer)
+			var autonomousSystemNumber uint = 0
+			asn, err := dump.SearchASN(prefix.Addr())
+			if err == nil && asn.AutonomousSystemNumber != 0 {
+				autonomousSystemNumber = asn.AutonomousSystemNumber
+			}
+			insertASN(prefix, v, autonomousSystemNumber, writer)
 		}
 		if err := scanner.Err(); err != nil {
 			log.Fatal(err)
@@ -87,9 +92,20 @@ func genasn() {
 	}
 }
 
-func insertASN(prefix netip.Prefix, autonomousSystemOrganization string, writer *mmdbwriter.Tree) {
+func insertASN(prefix netip.Prefix, autonomousSystemOrganization string, autonomousSystemNumber uint, writer *mmdbwriter.Tree) {
+	switch autonomousSystemOrganization {
+	case "Beijing Baidu Netcom Science and Technology Co., Ltd.":
+		autonomousSystemOrganization = "百度"
+	case "Shenzhen Tencent Computer Systems Company Limited":
+		autonomousSystemOrganization = "腾讯"
+	case "Hangzhou Alibaba Advertising Co.,Ltd.":
+		autonomousSystemOrganization = "阿里云"
+	case "Huawei Cloud Service data center":
+		autonomousSystemOrganization = "华为"
+	}
 	data := mmdbtype.Map{
 		"autonomous_system_organization": mmdbtype.String(autonomousSystemOrganization),
+		"autonomous_system_number":       mmdbtype.Uint32(autonomousSystemNumber),
 	}
 	err := writer.Insert(prefix, data)
 	if err != nil {

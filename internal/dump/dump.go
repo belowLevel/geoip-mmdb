@@ -93,6 +93,15 @@ func SearchCity(ip netip.Addr) (city *City, err error) {
 	return record, err
 }
 
+func SearchASN(ip netip.Addr) (asn *ASN, err error) {
+	if asnReader == nil {
+		return nil, ErrDbNotAvailable
+	}
+	record := &ASN{}
+	err = asnReader.Lookup(ip).Decode(record)
+	return record, err
+}
+
 func DumpASN(action func(prefix netip.Prefix, asn *ASN)) error {
 	if asnReader == nil {
 		return ErrDbNotAvailable

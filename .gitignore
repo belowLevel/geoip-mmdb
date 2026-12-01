@@ -20,6 +20,9 @@ test/config/cache*
 *.mmdb
 *.exe
 *.tar.gz
+*.csv
+config2.toml
+
 
 
 
