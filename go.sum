@@ -1,5 +1,5 @@
-github.com/maxmind/mmdbwriter/v2 v2.0.0-20261124220556-78d4797e487a h1:V9fQ7C5EjPeb6tSpVP3W6sv3qSzQlI8tOx0m/Et+kIk=
-github.com/maxmind/mmdbwriter/v2 v2.0.0-20261124220556-78d4797e487a/go.mod h1:CIx5rBs8zx9jINLhvql5Ri9B/lKCsafacPPjeU0Fncg=
+github.com/maxmind/mmdbwriter/v2 v2.0.0-20261202160125-95d718dc3f10 h1:awarngOVrbY1FK1zy3WL9H0w/3fROaxws/EpOPvA2mg=
+github.com/maxmind/mmdbwriter/v2 v2.0.0-20261202160125-95d718dc3f10/go.mod h1:CIx5rBs8zx9jINLhvql5Ri9B/lKCsafacPPjeU0Fncg=
 github.com/oschwald/maxminddb-golang/v2 v2.9.1 h1:7o5EFBYe8S7+3ppDmYNaoEn1x/GZ4P9P25vxS9vBGpM=
 github.com/oschwald/maxminddb-golang/v2 v2.9.1/go.mod h1:2hxnjBWl4k944SMuyOImUAWfOnrFGXDK99Bz8o5BDpo=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=

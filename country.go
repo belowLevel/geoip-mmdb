@@ -37,7 +37,7 @@ var (
 func genCountry(lite bool) {
 	dbName := "GeoLite2-merge-Country.mmdb"
 	if lite {
-		dbName = "country-lite.mmdb"
+		dbName = "GeoLite2-merge-Country-lite.mmdb"
 	}
 	writer, err := mmdbwriter.New(
 		mmdbwriter.Options{
